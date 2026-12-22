@@ -229,7 +229,9 @@ services:
 
   # To use S3 backed storage: docker compose -f docker-compose.yml -f docker-compose.s3.yml up
   storage:
-    image: supabase/storage-api:v1.22.17
+    # Must be at least the version that last migrated the storage schema of the
+    # database: an older one cannot start. Set STORAGE_API_VERSION per stack.
+    image: supabase/storage-api:${STORAGE_API_VERSION:-v1.22.17}
     restart: unless-stopped
     volumes:
       - ./volumes/storage:/var/lib/storage:z
