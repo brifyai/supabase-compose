@@ -69,7 +69,8 @@ services:
       /docker-entrypoint.sh kong docker-start'
 
   auth:
-    image: supabase/gotrue:v2.172.1
+    # A database restored from a newer GoTrue needs that same version: set GOTRUE_VERSION in the stack.
+    image: supabase/gotrue:${GOTRUE_VERSION:-v2.172.1}
     restart: unless-stopped
     healthcheck:
       test:
